@@ -284,6 +284,14 @@ namespace ShoesStore.Pages
                 case "Скидка: по убыванию":
                     query = query.OrderByDescending(p => p.Discount);
                     break;
+
+                case "А-Я":
+                    query = query.OrderBy(p => p.ProductName);
+                    break;
+
+                case "Я-А":
+                    query = query.OrderByDescending(p => p.ProductName);
+                    break;
             }
 
             SetProductsItemsSource(query);
