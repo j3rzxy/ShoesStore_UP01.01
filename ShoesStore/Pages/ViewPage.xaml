@@ -5,10 +5,311 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ShoesStore.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ViewPage">
+      d:DesignHeight="450" d:DesignWidth="900"
+      Title="ViewPage"
+      FontFamily="Arial">
+    <Page.Resources>
+        <BitmapImage x:Key="ProductPlaceholder"
+                 UriSource="pack://application:,,,/Images/picture.png"/>
+    </Page.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <WrapPanel x:Name="FilterSortPanel"
+                   Grid.Row="0"
+                   Margin="0,0,0,8">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="SearchTextBox"
+                     Width="180"
+                     Height="24"
+                     Margin="0,0,12,0"
+                     TextChanged="FilterOrSortChanged"/>
+
+            <TextBlock Text="Производитель:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="ProducerComboBox"
+                      Width="160"
+                      Height="24"
+                      Margin="0,0,12,0"
+                      SelectionChanged="FilterOrSortChanged"/>
+
+            <TextBlock Text="Скидка:"
+           VerticalAlignment="Center"
+           Margin="0,0,6,0"/>
+
+            <ComboBox x:Name="DiscountComboBox"
+          Width="150"
+          Height="24"
+          Margin="0,0,12,0"
+          SelectionChanged="FilterOrSortChanged">
+
+                <ComboBoxItem Content="Все диапазоны"
+                  IsSelected="True"/>
+
+                <ComboBoxItem Content="0-11,99%"/>
+
+                <ComboBoxItem Content="12-18,99%"/>
+
+                <ComboBoxItem Content="19% и более"/>
+
+            </ComboBox>
+
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+
+            <ComboBox x:Name="SortComboBox"
+          Width="210"
+          Height="24"
+          Margin="0,0,12,0"
+          SelectionChanged="FilterOrSortChanged">
+
+                <ComboBoxItem Content="По умолчанию"
+                  IsSelected="True"/>
+
+                <ComboBoxItem Content="Цена: по возрастанию"/>
+                <ComboBoxItem Content="Цена: по убыванию"/>
+
+                <ComboBoxItem Content="Остаток: по возрастанию"/>
+                <ComboBoxItem Content="Остаток: по убыванию"/>
+
+                <ComboBoxItem Content="Скидка: по возрастанию"/>
+                <ComboBoxItem Content="Скидка: по убыванию"/>
+
+            </ComboBox>
+
+
+            <Button x:Name="ResetButton"
+                    Content="Сбросить"
+                    Height="24"
+                    Padding="10,0"
+                    Click="ResetButton_Click" Background="#6A5ACD" Foreground="White"/>
+            <Button x:Name="OrdersButton"
+                    Content="Заказы"
+                    Height="24"
+                    Padding="10,0"
+                    Margin="5,0,0,0"
+                    Click="OrdersButton_Click" Background="#6A5ACD" Foreground="White"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Height="24" Click="AddProductButton_Click" Margin="5,0,0,0" Background="#6A5ACD" Foreground="White"/>
+
+            <Button x:Name="EditProductButton" Content="Изменить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="EditProductButton_Click" Background="#6A5ACD" Foreground="White"/>
+
+            <Button x:Name="DeleteProductButton"  Content="Удалить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="DeleteProductButton_Click" Background="#6A5ACD" Foreground="White"/>
+        </WrapPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="GuestNoticeTextBlock"
+               Grid.Column="0"
+               Foreground="DimGray"
+               FontStyle="Italic"
+               VerticalAlignment="Center"
+               Text="Гостевой режим: войдите в аккаунт, чтобы использовать поиск, фильтрацию и сортировку."/>
+
+            <TextBlock x:Name="CurrentUserTextBlock"
+               Grid.Column="1"
+               FontWeight="Bold"
+               HorizontalAlignment="Right"
+               VerticalAlignment="Center"/>
+        </Grid>
+
+        <ListBox x:Name="ProductsListBox"
+                 Grid.Row="2"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 SelectionChanged="ProductsListBox_SelectionChanged"
+                 MouseDoubleClick="ProductsListBox_MouseDoubleClick">>
+            <ListBox.ItemTemplate>
+
+                <DataTemplate>
+                    <DataTemplate.Resources>
+
+                        <!-- Цвет текста для товаров с большой скидкой. -->
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="Foreground" Value="Black"/>
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsHighDiscount}"
+                             Value="True">
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+
+                        <!-- Оформление первоначальной цены. -->
+                        <Style x:Key="OldPriceStyle"
+               TargetType="{x:Type TextBlock}"
+               BasedOn="{StaticResource {x:Type TextBlock}}">
+
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasDiscount}"
+                             Value="True">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                    <Setter Property="TextDecorations"
+                            Value="Strikethrough"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+
+                    </DataTemplate.Resources>
+
+                    <Border x:Name="ProductBorder"
+            BorderBrush="Black"
+            BorderThickness="2"
+            Padding="6"
+            Background="White">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="130"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Фотография -->
+                            <Border Grid.Column="0"
+                    BorderBrush="Black"
+                    BorderThickness="2"
+                    Margin="0,0,6,0"
+                    MinHeight="130">
+
+                                <Image Stretch="Uniform"
+                       Source="{Binding FullPhotoPath,
+                       TargetNullValue={StaticResource ProductPlaceholder},
+                       FallbackValue={StaticResource ProductPlaceholder}}"/>
+                            </Border>
+
+                            <!-- Информация о товаре -->
+                            <Border Grid.Column="1"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    Padding="8,4">
+
+                                <StackPanel VerticalAlignment="Center">
+
+                                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,0,3">
+
+                                        <TextBlock Text="{Binding Category_.Name}"
+                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text=" | "
+                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding ProductName}"
+                                   FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding Description,
+                                  StringFormat=Описание товара: {0}}"/>
+
+                                    <TextBlock Text="{Binding Producer_.Name,
+                                  StringFormat=Производитель: {0}}"/>
+
+                                    <TextBlock Text="{Binding Supplier_.Name,
+                                  StringFormat=Поставщик: {0}}"/>
+
+                                    <!-- Цена -->
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <TextBlock Text="Цена: "/>
+
+                                        <TextBlock Text="{Binding Price,
+                                      StringFormat={}{0:N2} ₽}"
+                                   Style="{StaticResource OldPriceStyle}"/>
+
+                                        <TextBlock Text="{Binding FinalPrice,
+                                      StringFormat={}{0:N2} ₽}"
+                                   Foreground="Black"
+                                   Margin="8,0,0,0">
+
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Setter Property="Visibility"
+                                            Value="Collapsed"/>
+
+                                                    <Style.Triggers>
+                                                        <DataTrigger
+                                            Binding="{Binding HasDiscount}"
+                                            Value="True">
+
+                                                            <Setter Property="Visibility"
+                                                    Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding Unit,
+                                  StringFormat=Единица измерения: {0}}"/>
+
+                                    <TextBlock Text="{Binding Stock,
+                                  StringFormat=Количество на складе: {0}}"/>
+
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Скидка -->
+                            <Border Grid.Column="2"
+                    BorderBrush="Black"
+                    BorderThickness="2"
+                    Margin="6,0,0,0"
+                    Padding="6">
+
+                                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
+
+                                    <TextBlock Text="Действующая"
+                               TextAlignment="Center"/>
+
+                                    <TextBlock Text="скидка"
+                               TextAlignment="Center"
+                               Margin="0,0,0,4"/>
+
+                                    <TextBlock Text="{Binding Discount,
+                                      StringFormat={}{0}%}"
+                               TextAlignment="Center"
+                               FontWeight="Bold"
+                               FontSize="16"/>
+
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Изменение фона всей карточки. -->
+                    <DataTemplate.Triggers>
+
+                        <!-- Скидка больше 15%. -->
+                        <DataTrigger Binding="{Binding IsHighDiscount}"
+                     Value="True">
+
+                            <Setter TargetName="ProductBorder"
+                    Property="Background"
+                    Value="#483D8B"/>
+                        </DataTrigger>
+
+                        <!-- Нет товара на складе. -->
+                        <DataTrigger Binding="{Binding IsOutOfStock}"
+                     Value="True">
+
+                            <Setter TargetName="ProductBorder"
+                    Property="Background"
+                    Value="LightGray"/>
+                        </DataTrigger>
+
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Page>

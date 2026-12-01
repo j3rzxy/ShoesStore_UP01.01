@@ -6,7 +6,8 @@
       xmlns:local="clr-namespace:ShoesStore.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AuthPage">
+      Title="AuthPage"
+      FontFamily="Arial">
 
     <Grid>
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -15,9 +16,8 @@
             <TextBox x:Name="LoginBox" Width="250" ToolTip="Введите логин" />
             <TextBlock Text="Пароль" Width="250" Margin="0 10 0 0"/>
             <PasswordBox x:Name="LogPassBox" Width="250" ToolTip="Введите пароль"/>
-            <Button Content="Войти" Margin="0 20 0 0" Click="Login" Width="250"/>
-            <Button Content="Создать аккаунт" Background="Transparent" BorderThickness="0" Foreground="DodgerBlue" Cursor="Hand" Click="LabelButton_Click" HorizontalAlignment="Center" Margin="0 20 0 0"/>
-            <Button Content="Войти в режиме Гостя" Background="Transparent" BorderThickness="0" Foreground="DodgerBlue" Cursor="Hand" Click="GuestButton_Click" HorizontalAlignment="Center" Margin="0 20 0 0"/>
+            <Button Content="Войти" Background="{DynamicResource AccentBrush}" Foreground="Black" Margin="0 20 0 0" Click="Login" Width="250"/>
+            <Button Content="Войти в режиме Гостя" Background="{DynamicResource SecondaryBrush}" Foreground="Black" Click="GuestButton_Click" HorizontalAlignment="Center" Margin="0 20 0 0" Width="250"/>
         </StackPanel>
     </Grid>
 </Page>

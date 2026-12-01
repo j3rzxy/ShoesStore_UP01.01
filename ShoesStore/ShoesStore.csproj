@@ -37,6 +37,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
@@ -112,6 +115,7 @@
     <Compile Include="Database\Products_.cs">
       <DependentUpon>DB_ShoesStore.tt</DependentUpon>
     </Compile>
+    <Compile Include="Database\Products_Additional.cs" />
     <Compile Include="Database\Roles_.cs">
       <DependentUpon>DB_ShoesStore.tt</DependentUpon>
     </Compile>
@@ -129,21 +133,39 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\RegisterPage.xaml">
-      <SubType>Designer</SubType>
+    <Page Include="Pages\OrderEditWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Pages\OrdersPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Pages\ProductEditWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Pages\ViewPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Styles\Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\RegisterPage.xaml.cs">
-      <DependentUpon>RegisterPage.xaml</DependentUpon>
+    <Compile Include="Pages\OrderEditWindow.xaml.cs">
+      <DependentUpon>OrderEditWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OrdersPage.xaml.cs">
+      <DependentUpon>OrdersPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ProductEditWindow.xaml.cs">
+      <DependentUpon>ProductEditWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\ViewPage.xaml.cs">
       <DependentUpon>ViewPage.xaml</DependentUpon>
@@ -182,20 +204,20 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Resources\1.jpg" />
-    <Resource Include="Resources\10.jpg" />
-    <Resource Include="Resources\2.jpg" />
-    <Resource Include="Resources\3.jpg" />
-    <Resource Include="Resources\4.jpg" />
-    <Resource Include="Resources\5.jpg" />
-    <Resource Include="Resources\6.jpg" />
-    <Resource Include="Resources\7.jpg" />
-    <Resource Include="Resources\8.jpg" />
-    <Resource Include="Resources\9.jpg" />
-    <Resource Include="Resources\Icon.ico" />
-    <Resource Include="Resources\Icon.JPG" />
-    <Resource Include="Resources\Icon.png" />
-    <Resource Include="Resources\picture.png" />
+    <Resource Include="Images\1.jpg" />
+    <Resource Include="Images\10.jpg" />
+    <Resource Include="Images\2.jpg" />
+    <Resource Include="Images\3.jpg" />
+    <Resource Include="Images\4.jpg" />
+    <Resource Include="Images\5.jpg" />
+    <Resource Include="Images\6.jpg" />
+    <Resource Include="Images\7.jpg" />
+    <Resource Include="Images\8.jpg" />
+    <Resource Include="Images\9.jpg" />
+    <Resource Include="Images\Icon.ico" />
+    <Resource Include="Images\Icon.JPG" />
+    <Resource Include="Images\Icon.png" />
+    <Resource Include="Images\picture.png" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Database\DB_ShoesStore.Context.tt">
@@ -208,6 +230,7 @@
       <DependentUpon>DB_ShoesStore.edmx</DependentUpon>
       <LastGenOutput>DB_ShoesStore.cs</LastGenOutput>
     </Content>
+    <Resource Include="Icon.ico" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
