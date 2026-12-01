@@ -81,14 +81,6 @@ namespace ShoesStore.Pages
             }
         }
 
-
-        private void LabelButton_Click(
-            object sender,
-            RoutedEventArgs e)
-        {
-            NavigationService?.Navigate(new RegisterPage());
-        }
-
         private void GuestButton_Click(
             object sender,
             RoutedEventArgs e)

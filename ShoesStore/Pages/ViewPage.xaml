@@ -84,18 +84,18 @@
                     Content="Сбросить"
                     Height="24"
                     Padding="10,0"
-                    Click="ResetButton_Click" Background="#6A5ACD" Foreground="White"/>
+                    Click="ResetButton_Click" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
             <Button x:Name="OrdersButton"
                     Content="Заказы"
                     Height="24"
                     Padding="10,0"
                     Margin="5,0,0,0"
-                    Click="OrdersButton_Click" Background="#6A5ACD" Foreground="White"/>
-            <Button x:Name="AddProductButton" Content="Добавить товар" Height="24" Click="AddProductButton_Click" Margin="5,0,0,0" Background="#6A5ACD" Foreground="White"/>
+                    Click="OrdersButton_Click" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Height="24" Click="AddProductButton_Click" Margin="5,0,0,0" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
 
-            <Button x:Name="EditProductButton" Content="Изменить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="EditProductButton_Click" Background="#6A5ACD" Foreground="White"/>
+            <Button x:Name="EditProductButton" Content="Изменить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="EditProductButton_Click" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
 
-            <Button x:Name="DeleteProductButton"  Content="Удалить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="DeleteProductButton_Click" Background="#6A5ACD" Foreground="White"/>
+            <Button x:Name="DeleteProductButton"  Content="Удалить" Height="24" Padding="10,0"  Margin="5,0,0,0" Visibility="Collapsed" IsEnabled="False" Click="DeleteProductButton_Click" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
         </WrapPanel>
 
         <Grid Grid.Row="1" Margin="0,0,0,8">
@@ -294,7 +294,7 @@
 
                             <Setter TargetName="ProductBorder"
                     Property="Background"
-                    Value="#483D8B"/>
+                    Value="{StaticResource DiscountBrush}"/>
                         </DataTrigger>
 
                         <!-- Нет товара на складе. -->

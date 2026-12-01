@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="45"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="0" Content="Назад" Height="20" Width="75" HorizontalAlignment="Left" Margin="15 0 0 0" Click="Button_Click"/>
+        <Button Grid.Row="0" Content="Назад" Height="20" Width="75" HorizontalAlignment="Left" Margin="15 0 0 0" Click="Button_Click" Background="{StaticResource SecondaryBrush}"/>
         <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

@@ -103,12 +103,12 @@
                     Width="110"
                     Height="32"
                     Margin="0,0,8,0"
-                    Click="SaveButton_Click" Background="#4B0082" Foreground="White"/>
+                    Click="SaveButton_Click" Background="{StaticResource AccentBrush}" Foreground="Black"/>
 
             <Button Content="Отмена"
                     Width="110"
                     Height="32"
-                    Click="CancelButton_Click" Background="#6A5ACD" Foreground="White"/>
+                    Click="CancelButton_Click" Background="{StaticResource SecondaryBrush}" Foreground="Black"/>
 
         </StackPanel>
     </Grid>

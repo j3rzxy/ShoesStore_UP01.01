@@ -51,10 +51,10 @@ namespace ShoesStore.Pages
                 GetRelatedItems("Category_");
 
             ProducerComboBox.ItemsSource =
-                GetRelatedItems("Producer_");
+                GetRelatedItems("Producers_");
 
             SupplierComboBox.ItemsSource =
-                GetRelatedItems("Supplier_");
+                GetRelatedItems("Suppliers_");
 
             CategoryComboBox.DisplayMemberPath = "Name";
 
