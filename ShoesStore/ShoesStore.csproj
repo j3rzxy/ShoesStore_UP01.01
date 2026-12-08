@@ -194,6 +194,7 @@
     <None Include="Database\DB_ShoesStore.edmx.diagram">
       <DependentUpon>DB_ShoesStore.edmx</DependentUpon>
     </None>
+    <None Include="docs\ER Диаграмма Булатов.pdf" />
     <None Include="docs\БлокСхема Булатов.drawio" />
     <None Include="docs\БлокСхема Булатов.pdf" />
     <None Include="packages.config" />
@@ -206,6 +207,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Database\Скрипт БД Булатов.sql" />
     <Content Include="Images\1.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
