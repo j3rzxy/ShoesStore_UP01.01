@@ -204,7 +204,6 @@ namespace ShoesStore.Pages
 
             IEnumerable<Products_> query = _allProducts;
 
-            // 1. Поиск по всем текстовым характеристикам.
             string search = SearchTextBox.Text?.Trim() ?? "";
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -219,7 +218,6 @@ namespace ShoesStore.Pages
                     ContainsText(p.Unit, search));
             }
 
-            // 2. Фильтрация по производителю.
             string selectedProducer =
                 ProducerComboBox.SelectedItem as string;
 
@@ -230,7 +228,6 @@ namespace ShoesStore.Pages
                     p.Producers_?.Name == selectedProducer);
             }
 
-            // 3. Фильтрация по диапазону скидки.
             string selectedDiscount =
                 (DiscountComboBox.SelectedItem as ComboBoxItem)
                 ?.Content?.ToString();
@@ -254,7 +251,6 @@ namespace ShoesStore.Pages
                     break;
             }
 
-            // 4. Сортировка.
             string selectedSort =
                 (SortComboBox.SelectedItem as ComboBoxItem)
                 ?.Content?.ToString();
@@ -297,7 +293,6 @@ namespace ShoesStore.Pages
             SetProductsItemsSource(query);
         }
 
-        // Проверка вхождения поискового текста без учета регистра.
         private bool ContainsText(string source, string search)
         {
             return !string.IsNullOrEmpty(source) &&
@@ -307,7 +302,6 @@ namespace ShoesStore.Pages
         }
 
 
-        // Обновление каталога после изменений.
         private void RefreshProducts()
         {
             LoadProducts();
@@ -319,13 +313,11 @@ namespace ShoesStore.Pages
             UpdateProductButtons();
         }
 
-        // Добавление товара.
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
             OpenProductEditor(null);
         }
 
-        // Редактирование выбранного товара.
         private void EditProductButton_Click(object sender, RoutedEventArgs e)
         {
             EditSelectedProduct();
@@ -350,7 +342,6 @@ namespace ShoesStore.Pages
             OpenProductEditor(selectedProduct);
         }
 
-        // Открытие редактирования двойным щелчком.
         private void ProductsListBox_MouseDoubleClick(
             object sender,
             MouseButtonEventArgs e)
@@ -362,7 +353,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Удаление товара.
         private void DeleteProductButton_Click(object sender, RoutedEventArgs e)
         {
             if (!_isAdmin)
@@ -457,7 +447,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Управление доступностью кнопок по выбору товара.
         private void ProductsListBox_SelectionChanged(
             object sender,
             SelectionChangedEventArgs e)

@@ -132,7 +132,6 @@
                 <DataTemplate>
                     <DataTemplate.Resources>
 
-                        <!-- Цвет текста для товаров с большой скидкой. -->
                         <Style TargetType="{x:Type TextBlock}">
                             <Setter Property="Foreground" Value="Black"/>
 
@@ -144,7 +143,6 @@
                             </Style.Triggers>
                         </Style>
 
-                        <!-- Оформление первоначальной цены. -->
                         <Style x:Key="OldPriceStyle"
                TargetType="{x:Type TextBlock}"
                BasedOn="{StaticResource {x:Type TextBlock}}">
@@ -174,7 +172,6 @@
                                 <ColumnDefinition Width="130"/>
                             </Grid.ColumnDefinitions>
 
-                            <!-- Фотография -->
                             <Border Grid.Column="0"
                     BorderBrush="Black"
                     BorderThickness="2"
@@ -187,7 +184,6 @@
                        FallbackValue={StaticResource ProductPlaceholder}}"/>
                             </Border>
 
-                            <!-- Информация о товаре -->
                             <Border Grid.Column="1"
                     BorderBrush="Black"
                     BorderThickness="1"
@@ -217,7 +213,6 @@
                                     <TextBlock Text="{Binding Supplier_.Name,
                                   StringFormat=Поставщик: {0}}"/>
 
-                                    <!-- Цена -->
                                     <StackPanel Orientation="Horizontal">
 
                                         <TextBlock Text="Цена: "/>
@@ -260,7 +255,6 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Скидка -->
                             <Border Grid.Column="2"
                     BorderBrush="Black"
                     BorderThickness="2"
@@ -288,10 +282,8 @@
                         </Grid>
                     </Border>
 
-                    <!-- Изменение фона всей карточки. -->
                     <DataTemplate.Triggers>
 
-                        <!-- Скидка больше 15%. -->
                         <DataTrigger Binding="{Binding IsHighDiscount}"
                      Value="True">
 
@@ -300,7 +292,6 @@
                     Value="{StaticResource DiscountBrush}"/>
                         </DataTrigger>
 
-                        <!-- Нет товара на складе. -->
                         <DataTrigger Binding="{Binding IsOutOfStock}"
                      Value="True">
 

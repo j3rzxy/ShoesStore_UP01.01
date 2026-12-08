@@ -27,7 +27,6 @@ namespace ShoesStore.Pages
             LoadOrders();
         }
 
-        // Настройка доступа.
         private void ConfigureAccess()
         {
             Visibility visibility = _isAdmin
@@ -48,7 +47,6 @@ namespace ShoesStore.Pages
                 : Visibility.Collapsed;
         }
 
-        // Загрузка заказов и связанных данных.
         private void LoadOrders()
         {
             try
@@ -100,7 +98,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Добавление заказа.
         private void AddOrderButton_Click(
             object sender,
             RoutedEventArgs e)
@@ -118,7 +115,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Редактирование заказа.
         private void EditOrderButton_Click(
             object sender,
             RoutedEventArgs e)
@@ -156,7 +152,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Двойной щелчок открывает редактирование.
         private void OrdersListBox_MouseDoubleClick(
             object sender,
             MouseButtonEventArgs e)
@@ -168,7 +163,6 @@ namespace ShoesStore.Pages
             }
         }
 
-        // Удаление заказа.
         private void DeleteOrderButton_Click(
             object sender,
             RoutedEventArgs e)
@@ -211,10 +205,8 @@ namespace ShoesStore.Pages
                             .Where(p => p.OrderID == order.ID)
                             .ToList();
 
-                    // Сначала удаляем товары заказа.
                     _context.Set<OrderProduct_>().RemoveRange(items);
 
-                    // Затем сам заказ.
                     _context.Set<Orders_>().Remove(order);
 
                     _context.SaveChanges();
@@ -270,7 +262,6 @@ namespace ShoesStore.Pages
             NavigationService?.GoBack();
         }
 
-        // Модель для отображения карточки заказа.
         private class OrderRow
         {
             public Orders_ Order { get; set; }

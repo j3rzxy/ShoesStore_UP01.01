@@ -1,8 +1,8 @@
-﻿using System;
+﻿using ShoesStore.Database;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using ShoesStore.Database;
 
 namespace ShoesStore.Pages
 {
@@ -28,7 +28,6 @@ namespace ShoesStore.Pages
             ConfigureForm();
         }
 
-        // Загрузка справочников.
         private void LoadReferenceData()
         {
             CustomerComboBox.ItemsSource = _context.Set<Users_>()
@@ -56,7 +55,6 @@ namespace ShoesStore.Pages
             PickupPointComboBox.SelectedValuePath = "ID";
         }
 
-        // Настройка формы.
         private void ConfigureForm()
         {
             if (_isNew)
@@ -113,7 +111,6 @@ namespace ShoesStore.Pages
 
             PickupPointComboBox.SelectedValue = _order.OPP_;
 
-            // Загружаем все артикулы существующего заказа.
             var orderItems = _context.Set<OrderProduct_>()
                 .Where(p => p.OrderID == _order.ID)
                 .ToList();
@@ -124,7 +121,6 @@ namespace ShoesStore.Pages
                     p.Article + ", " + p.Quantity));
         }
 
-        // Проверка и разбор состава заказа.
         private bool TryGetOrderItems(
             out List<OrderLineInput> orderItems)
         {
@@ -178,7 +174,6 @@ namespace ShoesStore.Pages
                     return false;
                 }
 
-                // Проверяем наличие артикула в каталоге.
                 bool productExists = _context.Set<Products_>()
                     .Any(p => p.Article == article);
 
@@ -204,7 +199,6 @@ namespace ShoesStore.Pages
             return true;
         }
 
-        // Сохранение заказа.
         private void SaveButton_Click(
             object sender,
             RoutedEventArgs e)
@@ -281,7 +275,6 @@ namespace ShoesStore.Pages
 
                         _context.Set<Orders_>().Add(_order);
 
-                        // Сначала сохраняем заказ для получения ID.
                         _context.SaveChanges();
 
                         orderId = _order.ID;
@@ -303,7 +296,6 @@ namespace ShoesStore.Pages
                             StatusComboBox.SelectedValue);
                     }
 
-                    // При редактировании заменяем состав заказа.
                     if (!_isNew)
                     {
                         var oldItems = _context.Set<OrderProduct_>()
@@ -314,7 +306,6 @@ namespace ShoesStore.Pages
                             .RemoveRange(oldItems);
                     }
 
-                    // Добавляем новые позиции заказа.
                     foreach (OrderLineInput item in orderItems)
                     {
                         var product = _context.Set<Products_>()
