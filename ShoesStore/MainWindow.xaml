@@ -9,10 +9,11 @@
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="45"/>
+            <RowDefinition Height="100"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="45"/>
         </Grid.RowDefinitions>
+        <Image Source="/Images/icon.jpg" Height="70" Stretch="Uniform" />
         <Button Grid.Row="0" Background="{DynamicResource SecondaryBrush}" Foreground="Black" Content="Назад" Height="20" Width="75" HorizontalAlignment="Left" Margin="105 0 0 0" Click="Button_Click"/>
         <Button Grid.Row="0" Background="{DynamicResource SecondaryBrush}" Foreground="Black" Content="Выйти" Height="20" Width="75" HorizontalAlignment="Left" Margin="15 0 0 0" Click="LogoutButton_Click"/>
         <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
