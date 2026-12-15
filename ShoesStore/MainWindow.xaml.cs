@@ -1,4 +1,5 @@
-﻿using ShoesStore.Pages;
+﻿using ShoesStore.Database;
+using ShoesStore.Pages;
 using System.Windows;
 
 namespace ShoesStore
@@ -21,7 +22,21 @@ namespace ShoesStore
                 MainFrame.GoBack();
             }
         }
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show(
+                "Вернуться на экран авторизации?",
+                "Выход",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            Core.currentUser = null;
+
+            MainFrame.Navigate(new AuthPage());
+        }
         void WindowClosing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             if (MessageBox.Show("Вы уверены, что хотите выйти?", "Message", MessageBoxButton.YesNo) == MessageBoxResult.No)
